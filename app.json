@@ -45,6 +45,6 @@
       "lang": "fi",
       "backgroundColor": "#15181D"
     },
-    "plugins": ["expo-router", "expo-font"]
+    "plugins": ["expo-router", "expo-font", "expo-status-bar"]
   }
 }
