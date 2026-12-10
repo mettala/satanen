@@ -258,5 +258,6 @@ Work that had no backlog task. Since PUB.23 every PR title (maintainer and agent
 | #7 (public repo) | Config only: `run_worker_first` removed from `site/wrangler.toml`, so the website's files are served without running the Worker and stop counting toward the Free plan's 100,000 Worker requests a day (about 45 per first visit before) | Cloudflare email: daily Workers limit exceeded on 2.11. | 2026-11-03 | D57 |
 | #10 (public repo) | A number written with a space, like `600 000`, no longer splits a headline: `135 Ranskassa marssi 600 000 henkeä` was shown as "Ranskassa" plus a separate item for page 600 starting "000" | Owner report: front page on 5.11. | 2026-11-05 | |
 | #19 (public repo) | A number inside a headline, like `250` in `163 OP VÄHENTÄÄ LÄHES 250 TYÖNTEKIJÄÄ`, no longer splits it: the front page showed "OP VÄHENTÄÄ LÄHES" plus a separate Urheilu item for page 250 | Owner report: front page on 10.12. | 2026-12-10 | |
+| #20 (public repo) | CI only: `actions/setup-node` updated from 7.1.0 to 7.2.0 in `ci.yml` and `section-map.yml`; done on an own branch instead of Dependabot PR #18, which is closed | Dependabot PR #18 | 2026-12-10 | |
 
 Dates are UTC merge dates.
