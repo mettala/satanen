@@ -259,5 +259,6 @@ Work that had no backlog task. Since PUB.23 every PR title (maintainer and agent
 | #10 (public repo) | A number written with a space, like `600 000`, no longer splits a headline: `135 Ranskassa marssi 600 000 henkeä` was shown as "Ranskassa" plus a separate item for page 600 starting "000" | Owner report: front page on 5.11. | 2026-11-05 | |
 | #19 (public repo) | A number inside a headline, like `250` in `163 OP VÄHENTÄÄ LÄHES 250 TYÖNTEKIJÄÄ`, no longer splits it: the front page showed "OP VÄHENTÄÄ LÄHES" plus a separate Urheilu item for page 250 | Owner report: front page on 10.12. | 2026-12-10 | |
 | #20 (public repo) | CI only: `actions/setup-node` updated from 7.1.0 to 7.2.0 in `ci.yml` and `section-map.yml`; done on an own branch instead of Dependabot PR #18, which is closed | Dependabot PR #18 | 2026-12-10 | |
+| #22 (public repo) | Dependencies only: build-tooling libraries updated in the lockfile to versions with security fixes (`node-forge` 1.4.4, `cross-spawn` 7.1.2, `ws` 7.5.15 and 8.23.2, `terser` 5.51.4, `glob` 13.0.7); none ships in the app or the Worker. `css-what`, `minimatch` and two `glob` alerts stay open until Expo and its tools allow the next major versions | Dependabot alerts in the public repo | 2026-12-10 | |
 
 Dates are UTC merge dates.
