@@ -257,5 +257,6 @@ Work that had no backlog task. Since PUB.23 every PR title (maintainer and agent
 | #5 (public repo) | Docs only: the Cloudflare rate-limit rule for `api.satanen.io` is documented as 120 requests per 10 s instead of 60; the dashboard rule itself is changed by the owner | A reader on a VPN got "Ei yhteyttä" on the front page | 2026-10-31 | D56 |
 | #7 (public repo) | Config only: `run_worker_first` removed from `site/wrangler.toml`, so the website's files are served without running the Worker and stop counting toward the Free plan's 100,000 Worker requests a day (about 45 per first visit before) | Cloudflare email: daily Workers limit exceeded on 2.11. | 2026-11-03 | D57 |
 | #10 (public repo) | A number written with a space, like `600 000`, no longer splits a headline: `135 Ranskassa marssi 600 000 henkeä` was shown as "Ranskassa" plus a separate item for page 600 starting "000" | Owner report: front page on 5.11. | 2026-11-05 | |
+| #19 (public repo) | A number inside a headline, like `250` in `163 OP VÄHENTÄÄ LÄHES 250 TYÖNTEKIJÄÄ`, no longer splits it: the front page showed "OP VÄHENTÄÄ LÄHES" plus a separate Urheilu item for page 250 | Owner report: front page on 10.12. | 2026-12-10 | |
 
 Dates are UTC merge dates.

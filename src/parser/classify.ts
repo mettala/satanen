@@ -379,6 +379,38 @@ function isNumberFragment(runs: Run[], i: number): boolean {
 }
 
 /**
+ * A number in the middle of a headline: `163 OP VÄHENTÄÄ LÄHES 250 TYÖNTEKIJÄÄ`
+ * (100 on 10.12.) has `250` marked as a link. The row already has a link
+ * before it, at least three words stand between the two with single spaces,
+ * and the sentence goes on after one space: a lowercase word, or the headline
+ * is all capitals. Nav rows name each link with one or two words
+ * (`101 UUTISET  160 TALOUS 190 ENGLISH`, `315-317 Ylen kanavat 350
+ * OHJELMAOPAS` on 199) or start a new name with a capital (`700 Text-TV på
+ * svenska 599 Teksti-TV:n yhteystiedot` on 101), and `sivuilla 333` stays a
+ * page reference.
+ */
+function isHeadlineNumber(runs: Run[], i: number, prevEnd: number | undefined): boolean {
+  const run = runs[i];
+  if (prevEnd === undefined || run.link?.kind !== 'page' || !/^\d{3}$/.test(run.text)) {
+    return false;
+  }
+  const row = runs.map((r) => r.text).join('');
+  const between = row.slice(prevEnd, run.column);
+  const after = row.slice(run.column + run.length);
+  if (!/^ \S/.test(between) || !/\p{L} $/u.test(between) || /\s{2}/.test(between)) return false;
+  if (PAGE_REF_BEFORE.test(between)) return false;
+  if (!/^ \p{L}/u.test(after)) return false;
+  // The sentence goes on: a lowercase word, or a headline in capitals.
+  const rest = between + after;
+  if (!/^ \p{Ll}/u.test(after) && rest !== rest.toUpperCase()) return false;
+  const words = between
+    .trim()
+    .split(' ')
+    .filter((w) => /\p{L}/u.test(w));
+  return words.length >= 3;
+}
+
+/**
  * Collect the row's links. Links on decoration runs are dropped (890 row 2
  * has digit links inside mosaic art). `400`, `-`, `409` (also ` - `) becomes
  * one range when the second number is larger (`185-127` on 260 is a score).
@@ -386,7 +418,9 @@ function isNumberFragment(runs: Run[], i: number): boolean {
 function collectLinks(runs: Run[], decoration: boolean[]): RawLink[] {
   const out: RawLink[] = [];
   for (let i = 0; i < runs.length; i++) {
-    if (decoration[i] || isNumberFragment(runs, i)) continue;
+    const last = out.at(-1);
+    const lastEnd = last && last.column + last.length;
+    if (decoration[i] || isNumberFragment(runs, i) || isHeadlineNumber(runs, i, lastEnd)) continue;
     const run = runs[i];
     const target = toReaderLink(run);
     if (!target) continue;
