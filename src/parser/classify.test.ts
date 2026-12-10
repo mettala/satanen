@@ -256,6 +256,55 @@ describe('classify: links, headlines and navigation', () => {
     expect(l.links[0].label).toBe('Ranskassa marssi 600 000 henkeä');
   });
 
+  it('does not read a number inside a headline as a page link (100, headline as on 10.12.)', () => {
+    // Yle's 100 on 10.12. had `163 OP VÄHENTÄÄ LÄHES 250 TYÖNTEKIJÄÄ`, with
+    // `250` marked as a link. Rebuilt here on fixture 100 (row 6).
+    const raw = JSON.parse(readFileSync(resolve(pagesDir, '100.json'), 'utf8'));
+    const sp = [raw.teletext.page.subpage].flat()[0];
+    sp.content = sp.content.filter((c: { type: string }) => c.type !== 'all');
+    const cyan = { bg: 'black', fg: 'cyan' };
+    const cells = [
+      { ...cyan, link: '163', length: '3', Text: '163' },
+      { ...cyan, length: '19', Text: ' OP VÄHENTÄÄ LÄHES ' },
+      { ...cyan, link: '250', length: '3', Text: '250' },
+      { ...cyan, length: '14', Text: ' TYÖNTEKIJÄÄ  ' },
+    ];
+    const lines = sp.content.find((c: { type: string }) => c.type === 'structured').line;
+    const r6 = lines.find((l: { number: string }) => l.number === '6');
+    r6.run = [{ bg: 'black', fg: 'white', length: '1' }, ...cells];
+    const result = normalize(raw);
+    if (!result.ok) throw new Error('rebuilt 100 does not normalise');
+    const l = classify(result.page)[0].lines.find((x) => x.number === 6)!;
+    expect(targets(l)).toEqual([page(163)]);
+    expect(l.kind).toBe('headline');
+    expect(l.links[0].label).toBe('OP VÄHENTÄÄ LÄHES 250 TYÖNTEKIJÄÄ');
+    // Nav rows keep every link: one or two words name each.
+    expect(targets(row(100, 1, 18)).length).toBeGreaterThan(1);
+    expect(targets(row(199, 2, 15))).toEqual([range(315, 317), page(350)]);
+  });
+
+  it('does not read a number inside a mixed-case headline as a page link', () => {
+    // Same row in normal case: `163 OP vähentää lähes 250 työntekijää`.
+    const raw = JSON.parse(readFileSync(resolve(pagesDir, '100.json'), 'utf8'));
+    const sp = [raw.teletext.page.subpage].flat()[0];
+    sp.content = sp.content.filter((c: { type: string }) => c.type !== 'all');
+    const white = { bg: 'black', fg: 'white' };
+    const cells = [
+      { ...white, link: '163', length: '3', Text: '163' },
+      { ...white, length: '19', Text: ' OP vähentää lähes ' },
+      { ...white, link: '250', length: '3', Text: '250' },
+      { ...white, length: '14', Text: ' työntekijää  ' },
+    ];
+    const lines = sp.content.find((c: { type: string }) => c.type === 'structured').line;
+    const r6 = lines.find((l: { number: string }) => l.number === '6');
+    r6.run = [{ bg: 'black', fg: 'white', length: '1' }, ...cells];
+    const result = normalize(raw);
+    if (!result.ok) throw new Error('rebuilt 100 does not normalise');
+    const l = classify(result.page)[0].lines.find((x) => x.number === 6)!;
+    expect(targets(l)).toEqual([page(163)]);
+    expect(l.links[0].label).toBe('OP vähentää lähes 250 työntekijää');
+  });
+
   it('reads counts inside a sentence as running text, not link rows (202/2 row 8)', () => {
     // "urallaan 120 NHL-ottelua ja 126 AHL-": Yle marks both game counts as links.
     const l = row(202, 2, 8);
